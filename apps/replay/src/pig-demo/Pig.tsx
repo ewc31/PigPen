@@ -48,10 +48,24 @@ export function Pig({
         <path d="M33.1 57 h6.4 v1 a3.2 3.2 0 0 1 -6.4 0 Z" fill="var(--pig-hoof)" />
 
         {/* perky ears, pointing up and out */}
-        <path d="M16.5 16 C13 10 13 5 15.5 4 C19 3.5 24 7 27 10.5 Z" fill="var(--pig-pink)" {...stroke} />
-        <path d="M47.5 16 C51 10 51 5 48.5 4 C45 3.5 40 7 37 10.5 Z" fill="var(--pig-pink)" {...stroke} />
-        <path d="M18 13 C16.5 9.5 16.5 7 17.8 6.4 C20 6.2 22.5 8.2 23.5 10 Z" fill="var(--pig-inner)" />
-        <path d="M46 13 C47.5 9.5 47.5 7 46.2 6.4 C44 6.2 41.5 8.2 40.5 10 Z" fill="var(--pig-inner)" />
+        <path
+          d="M16.5 16 C13 10 13 5 15.5 4 C19 3.5 24 7 27 10.5 Z"
+          fill="var(--pig-pink)"
+          {...stroke}
+        />
+        <path
+          d="M47.5 16 C51 10 51 5 48.5 4 C45 3.5 40 7 37 10.5 Z"
+          fill="var(--pig-pink)"
+          {...stroke}
+        />
+        <path
+          d="M18 13 C16.5 9.5 16.5 7 17.8 6.4 C20 6.2 22.5 8.2 23.5 10 Z"
+          fill="var(--pig-inner)"
+        />
+        <path
+          d="M46 13 C47.5 9.5 47.5 7 46.2 6.4 C44 6.2 41.5 8.2 40.5 10 Z"
+          fill="var(--pig-inner)"
+        />
 
         {/* head */}
         <ellipse cx="32" cy="25" rx="18" ry="16" fill="var(--pig-pink)" {...stroke} />
