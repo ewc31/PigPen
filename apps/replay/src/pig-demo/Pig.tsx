@@ -1,6 +1,6 @@
 /**
  * The PigPen pig: an original character drawn for this repo (Apache-2.0 like the rest of it).
- * A chubby, peachy pig sitting down, with pointed pig ears, rosy cheeks and a curly tail. No mouth.
+ * A chubby, peachy pig sitting down, with folded pig ears, rosy cheeks, cloven hooves and a curly tail. No mouth.
  * Agent-drawn draft at the designer's request; the designer refines it from here.
  *
  * Each state layers on top of the same pig: closed eyes and a "z" (asleep), sniff lines
@@ -33,45 +33,70 @@ export function Pig({
       <g className="pig__body">
         {/* curly tail, on the right */}
         <path
-          d="M46 50 c5 -1 7 -5 4 -7 c-2 -1 -4 1 -2 3 c2 2 6 0 7 -3"
+          d="M47 47 c5 -1 7 -5 4 -7 c-2 -1 -4 1 -2 3 c2 2 6 0 7 -3"
           fill="none"
           stroke={LINE}
           strokeWidth="1.6"
           strokeLinecap="round"
         />
-        {/* sitting body */}
-        <ellipse cx="32" cy="48" rx="15" ry="11.5" fill="var(--pig-pink)" {...stroke} />
-        {/* front legs with pink hooves */}
-        <path d="M24.5 50 v8 a3.2 3.2 0 0 0 6.4 0 v-8" fill="var(--pig-pink)" {...stroke} />
-        <path d="M33.1 50 v8 a3.2 3.2 0 0 0 6.4 0 v-8" fill="var(--pig-pink)" {...stroke} />
-        <path d="M24.5 57 h6.4 v1 a3.2 3.2 0 0 1 -6.4 0 Z" fill="var(--pig-hoof)" />
-        <path d="M33.1 57 h6.4 v1 a3.2 3.2 0 0 1 -6.4 0 Z" fill="var(--pig-hoof)" />
+        {/* sitting body: pear-shaped, heavier at the bottom */}
+        <path
+          d="M22 37 C18 41 15 49 15.5 54.5 C16 59 21 60.5 32 60.5 C43 60.5 48 59 48.5 54.5 C49 49 46 41 42 37 Z"
+          fill="var(--pig-pink)"
+          {...stroke}
+        />
+        {/* hind feet, peeking out at the sides */}
+        <path
+          d="M12.5 60.5 Q12.5 56 16.5 56 Q20.5 56 20.5 60.5 Z"
+          fill="var(--pig-hoof)"
+          {...stroke}
+        />
+        <path
+          d="M43.5 60.5 Q43.5 56 47.5 56 Q51.5 56 51.5 60.5 Z"
+          fill="var(--pig-hoof)"
+          {...stroke}
+        />
+        <path d="M16.5 57.5 V60.5 M47.5 57.5 V60.5" stroke={LINE} strokeWidth="1.2" />
+        {/* front legs with cloven hooves: two toes and a dent in the middle */}
+        <path
+          d="M24.5 56 V52.5 Q24.5 49.5 27.7 49.5 Q30.9 49.5 30.9 52.5 V56"
+          fill="var(--pig-pink)"
+          {...stroke}
+        />
+        <path
+          d="M24.5 55.5 H30.9 V58.5 Q30.9 60.5 29.3 60.5 Q27.7 60.5 27.7 57.6 Q27.7 60.5 26.1 60.5 Q24.5 60.5 24.5 58.5 Z"
+          fill="var(--pig-hoof)"
+          {...stroke}
+        />
+        <path d="M27.7 55.5 V57.6" stroke={LINE} strokeWidth="1.3" />
+        <path
+          d="M33.1 56 V52.5 Q33.1 49.5 36.3 49.5 Q39.5 49.5 39.5 52.5 V56"
+          fill="var(--pig-pink)"
+          {...stroke}
+        />
+        <path
+          d="M33.1 55.5 H39.5 V58.5 Q39.5 60.5 37.9 60.5 Q36.3 60.5 36.3 57.6 Q36.3 60.5 34.7 60.5 Q33.1 60.5 33.1 58.5 Z"
+          fill="var(--pig-hoof)"
+          {...stroke}
+        />
+        <path d="M36.3 55.5 V57.6" stroke={LINE} strokeWidth="1.3" />
 
-        {/* pointed pig ears, flared at the base, with a crease down the middle */}
+        {/* ears that rise from the head, then fold forward at the tip */}
         <path
-          d="M17 16.5 C12 14 7 10 5 5 C11 4 20 5.5 26 9.5 Z"
-          fill="var(--pig-pink)"
+          d="M15 16 C13 11 13 6.5 15 4 L25 6 C26 7 26.5 8 26 10 Z"
+          fill="var(--pig-inner)"
           {...stroke}
         />
         <path
-          d="M47 16.5 C52 14 57 10 59 5 C53 4 44 5.5 38 9.5 Z"
-          fill="var(--pig-pink)"
+          d="M49 16 C51 11 51 6.5 49 4 L39 6 C38 7 37.5 8 38 10 Z"
+          fill="var(--pig-inner)"
           {...stroke}
         />
+        <path d="M15 4 C12 6 10 9.5 9 14 C14 12 20 8.5 25 6 Z" fill="var(--pig-pink)" {...stroke} />
         <path
-          d="M17 13.5 C13 11.5 9.5 9 8 6.5 C12 6.4 18 7.5 22.5 10.5 Z"
-          fill="var(--pig-inner)"
-        />
-        <path
-          d="M47 13.5 C51 11.5 54.5 9 56 6.5 C52 6.4 46 7.5 41.5 10.5 Z"
-          fill="var(--pig-inner)"
-        />
-        <path
-          d="M6.5 5.8 Q12 9.5 18.5 13 M57.5 5.8 Q52 9.5 45.5 13"
-          fill="none"
-          stroke={LINE}
-          strokeWidth="1.1"
-          strokeLinecap="round"
+          d="M49 4 C52 6 54 9.5 55 14 C50 12 44 8.5 39 6 Z"
+          fill="var(--pig-pink)"
+          {...stroke}
         />
 
         {/* head */}
@@ -129,7 +154,7 @@ export function Pig({
             <path d="M14 26 q2 -5 6 -2 q2 3 -1 6 q-4 2 -5 -4 Z" />
             <circle cx="44" cy="14" r="2.4" />
             <path d="M38 47 q4 -3 7 0 q1 4 -3 5 q-4 0 -4 -5 Z" />
-            <ellipse cx="27.7" cy="59" rx="4" ry="2" />
+            <ellipse cx="18" cy="52" rx="2.6" ry="1.8" />
             <circle cx="22" cy="44" r="1.6" />
           </g>
         )}
