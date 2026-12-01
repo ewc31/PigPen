@@ -1,7 +1,11 @@
 /* DRAFT styles for the "Meet the pig" demo. The designer is replacing these. */
 :root {
-  --pig-pink: #f6b3c2;
-  --pig-pink-dark: #e88aa0;
+  --pig-pink: #f9c1a8;
+  --pig-snout: #f4a08f;
+  --pig-inner: #f19a8e;
+  --pig-blush: #f07f7a;
+  --pig-hoof: #e98a85;
+  --pig-line: #7a3f2b;
   --pig-ink: #2b1d1a;
   --pig-ink-quiet: #8a7a74;
   --pig-mud: #7b5434;
@@ -16,7 +20,7 @@
   --term-bg: #1d1b1a;
   --term-ink: #ece6df;
   --term-quiet: #9b928a;
-  --term-pig: #f6b3c2;
+  --term-pig: #f9c1a8;
   --radius: 10px;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -547,7 +551,7 @@ button {
 }
 .pig--sniffing .pig__snout {
   animation: sniff 0.32s ease-in-out infinite;
-  transform-origin: 32px 41px;
+  transform-origin: 32px 31.5px;
 }
 .pig--muddy .pig__body {
   animation: wobble 0.6s ease-in-out 2;
