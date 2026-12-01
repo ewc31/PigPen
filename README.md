@@ -1,17 +1,26 @@
 # PigPen
 
-**Clean up AI slop before it happens.** PigPen checks prompts before your agent starts, passes work
-between two people's agents through cards a human approves, and keeps receipts of what that saved.
-It works across tools: one of you in Claude Code, the other in Cursor, one shared repo.
+**Clean up AI slop before it happens.**
+
+<p align="center">
+  <a href="https://ewc31.github.io/PigPen/pig.html">
+    <img src="docs/images/pig-demo.png" alt="The PigPen demo: a simulated agent session where the pig flags the prompt &quot;fix it&quot; with a mud score of 70 and asks three quick questions" width="720" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://ewc31.github.io/PigPen/pig.html"><strong>▶ Try the live demo</strong></a>
+  · no install, nothing leaves your browser
+</p>
+
+PigPen checks prompts before your agent starts, passes work between two people's agents through
+cards a human approves, and keeps receipts of what that saved. It works across tools: one of you
+in Claude Code, the other in Cursor, one shared repo.
 
 [![CI](https://github.com/ewc31/PigPen/actions/workflows/ci.yml/badge.svg)](https://github.com/ewc31/PigPen/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 
-**▶ [Meet the pig](https://ewc31.github.io/PigPen/pig.html)**: try PigPen on a few sloppy prompts in a simulated agent session. Nothing to install.
-
-**▶ [Watch the Pen replay](https://ewc31.github.io/PigPen/)**: a recorded session, in your browser.
-
-<!-- TODO: demo GIF, under 90 seconds -->
+Also: [watch the Pen replay](https://ewc31.github.io/PigPen/), a recorded two-person session.
 
 > **Status: early demo (v0.1).** The plumbing works; the preflight rules and the replay page are
 > being built now. See the [roadmap](#roadmap).
