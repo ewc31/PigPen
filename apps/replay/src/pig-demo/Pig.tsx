@@ -1,6 +1,6 @@
 /**
  * The PigPen pig: an original character drawn for this repo (Apache-2.0 like the rest of it).
- * A chubby, peachy pig sitting down, with perky ears, rosy cheeks and a curly tail.
+ * A chubby, peachy pig sitting down, with pointed pig ears, rosy cheeks and a curly tail. No mouth.
  * Agent-drawn draft at the designer's request; the designer refines it from here.
  *
  * Each state layers on top of the same pig: closed eyes and a "z" (asleep), sniff lines
@@ -47,24 +47,31 @@ export function Pig({
         <path d="M24.5 57 h6.4 v1 a3.2 3.2 0 0 1 -6.4 0 Z" fill="var(--pig-hoof)" />
         <path d="M33.1 57 h6.4 v1 a3.2 3.2 0 0 1 -6.4 0 Z" fill="var(--pig-hoof)" />
 
-        {/* perky ears, pointing up and out */}
+        {/* pointed pig ears, flared at the base, with a crease down the middle */}
         <path
-          d="M16.5 16 C13 10 13 5 15.5 4 C19 3.5 24 7 27 10.5 Z"
+          d="M17 16.5 C12 14 7 10 5 5 C11 4 20 5.5 26 9.5 Z"
           fill="var(--pig-pink)"
           {...stroke}
         />
         <path
-          d="M47.5 16 C51 10 51 5 48.5 4 C45 3.5 40 7 37 10.5 Z"
+          d="M47 16.5 C52 14 57 10 59 5 C53 4 44 5.5 38 9.5 Z"
           fill="var(--pig-pink)"
           {...stroke}
         />
         <path
-          d="M18 13 C16.5 9.5 16.5 7 17.8 6.4 C20 6.2 22.5 8.2 23.5 10 Z"
+          d="M17 13.5 C13 11.5 9.5 9 8 6.5 C12 6.4 18 7.5 22.5 10.5 Z"
           fill="var(--pig-inner)"
         />
         <path
-          d="M46 13 C47.5 9.5 47.5 7 46.2 6.4 C44 6.2 41.5 8.2 40.5 10 Z"
+          d="M47 13.5 C51 11.5 54.5 9 56 6.5 C52 6.4 46 7.5 41.5 10.5 Z"
           fill="var(--pig-inner)"
+        />
+        <path
+          d="M6.5 5.8 Q12 9.5 18.5 13 M57.5 5.8 Q52 9.5 45.5 13"
+          fill="none"
+          stroke={LINE}
+          strokeWidth="1.1"
+          strokeLinecap="round"
         />
 
         {/* head */}
@@ -116,19 +123,6 @@ export function Pig({
           <ellipse cx="34.5" cy="31.5" rx="1.2" ry="1.7" fill={LINE} />
         </g>
 
-        {/* mouth: a small smile, a flat line when muddy */}
-        {state === "muddy" ? (
-          <path d="M29.5 38.3 h5" stroke={LINE} strokeWidth="1.4" strokeLinecap="round" />
-        ) : (
-          <path
-            d="M29 37.8 q3 2.4 6 0"
-            fill="none"
-            stroke={LINE}
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-        )}
-
         {/* mud splats */}
         {state === "muddy" && (
           <g fill="var(--pig-mud)">
@@ -166,9 +160,9 @@ export function Pig({
       {/* water drops */}
       {state === "hosed" && (
         <g className="pig__drops" fill="var(--pig-water)">
-          <path d="M6 14 q3 5 0 8 q-3 -3 0 -8 Z" />
-          <path d="M58 12 q3 5 0 8 q-3 -3 0 -8 Z" />
-          <path d="M5 38 q3 5 0 8 q-3 -3 0 -8 Z" />
+          <path d="M4 21 q3 5 0 8 q-3 -3 0 -8 Z" />
+          <path d="M60 19 q3 5 0 8 q-3 -3 0 -8 Z" />
+          <path d="M5 39 q3 5 0 8 q-3 -3 0 -8 Z" />
           <path d="M59 32 q3 5 0 8 q-3 -3 0 -8 Z" />
         </g>
       )}
