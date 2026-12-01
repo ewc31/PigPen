@@ -8,3 +8,4 @@ export * from "./safety.js";
 export * from "./preflight/types.js";
 export * from "./preflight/engine.js";
 export { rules } from "./preflight/rules/index.js";
+export * from "./pig.js";

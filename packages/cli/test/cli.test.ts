@@ -101,4 +101,49 @@ describe("pigpen", () => {
       expect(reply.decision).toBeUndefined();
     });
   });
+
+  describe("status", () => {
+    it("shows the pig and its numbers", async () => {
+      await run("init");
+      await run("me", "a");
+      expect(await run("status")).toBe(0);
+      expect(out.at(-1)).toContain("asleep");
+      expect(await run("status", "--json")).toBe(0);
+      expect(JSON.parse(out.at(-1)!)).toMatchObject({ state: "asleep", member: "a" });
+    });
+
+    it("holds a card addressed to you", async () => {
+      await run("init");
+      await run("me", "b");
+      const pen = await Pen.open(cwd);
+      await pen.createHandoff({
+        from: "a",
+        to: "b",
+        body: { doneSoFar: "x", doneMeans: "y", watchOut: "z" },
+      });
+      await run("status", "--json");
+      expect(JSON.parse(out.at(-1)!)).toMatchObject({
+        state: "holding",
+        handoffsWaiting: ["h-001"],
+      });
+    });
+  });
+
+  describe("statusline claude-code", () => {
+    it("uses the folder Claude Code reports", async () => {
+      await run("init");
+      await run("me", "a");
+      out = [];
+      stdin = JSON.stringify({ workspace: { current_dir: cwd }, cwd: "/nowhere" });
+      expect(await run("statusline", "claude-code")).toBe(0);
+      expect(out.join("")).toContain("asleep");
+    });
+
+    it("prints nothing, without failing, when there is no pen", async () => {
+      stdin = JSON.stringify({ cwd });
+      expect(await run("statusline", "claude-code")).toBe(0);
+      expect(out).toEqual([]);
+      expect(err).toEqual([]);
+    });
+  });
 });

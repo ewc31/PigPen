@@ -1,4 +1,8 @@
 {
+  "statusLine": {
+    "type": "command",
+    "command": "pigpen statusline claude-code"
+  },
   "hooks": {
     "UserPromptSubmit": [
       {

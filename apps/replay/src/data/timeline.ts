@@ -8,6 +8,9 @@ import {
   type PenConfig,
 } from "@pigpen/core";
 
+// Running totals now live in core so the status line and the replay agree.
+export { receipts, type Receipts } from "@pigpen/core";
+
 /** Raw files from a recorded `.pigpen/` folder, keyed by path inside it (e.g. "ledger/a.jsonl"). */
 export type PenFiles = Record<string, string>;
 
@@ -16,17 +19,6 @@ export interface Session {
   handoffs: Handoff[];
   /** Every member's events, oldest first. */
   events: LedgerEvent[];
-}
-
-export interface Receipts {
-  prompts: number;
-  questionsAsked: number;
-  questionsAnswered: number;
-  handoffs: number;
-  handoffsApproved: number;
-  reruns: number;
-  reverts: number;
-  pigpenTokens: number;
 }
 
 /** Turn a recorded `.pigpen/` folder into a replayable session. Pure: no fs, no fetch. */
@@ -41,43 +33,4 @@ export function loadSession(files: PenFiles): Session {
     .map(([, text]) => parseHandoff(text))
     .sort((x, y) => x.meta.id.localeCompare(y.meta.id));
   return { config: parsePenConfig(configText), handoffs, events: mergeLedgers(...ledgers) };
-}
-
-/** Running totals after the first `upTo` events — what the receipts panel shows at each step. */
-export function receipts(events: readonly LedgerEvent[], upTo = events.length): Receipts {
-  const r: Receipts = {
-    prompts: 0,
-    questionsAsked: 0,
-    questionsAnswered: 0,
-    handoffs: 0,
-    handoffsApproved: 0,
-    reruns: 0,
-    reverts: 0,
-    pigpenTokens: 0,
-  };
-  for (const e of events.slice(0, upTo)) {
-    r.pigpenTokens += e.pigpen_tokens;
-    switch (e.event) {
-      case "preflight":
-        r.prompts++;
-        r.questionsAsked += e.questions;
-        break;
-      case "answered":
-        r.questionsAnswered += e.answered;
-        break;
-      case "handoff_created":
-        r.handoffs++;
-        break;
-      case "handoff_decided":
-        if (e.decision === "approved") r.handoffsApproved++;
-        break;
-      case "rerun":
-        r.reruns++;
-        break;
-      case "revert":
-        r.reverts++;
-        break;
-    }
-  }
-  return r;
 }

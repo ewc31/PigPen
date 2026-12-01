@@ -29,6 +29,8 @@ pnpm pigpen preflight "fix it"     # the CLI, after pnpm build
 | `packages/core/test/rules.test.ts`   | Specs for the rules                                 | **Humans only** |
 | `packages/cli/`                      | The `pigpen` command and the Claude Code hook       | Agents may help |
 | `packages/cli/src/format.ts`         | **Terminal output design**                          | **Humans only** |
+| `packages/cli/src/status-format.ts`  | **The pig in Claude Code's status line**            | **Humans only** |
+| `packages/core/src/pig.ts`           | The pig's state and panel numbers, from the ledger  | Agents may help |
 | `packages/mcp-server/`               | `pen_*` MCP tools                                   | Agents may help |
 | `apps/replay/src/data/`              | Loads a recorded pen into a session                 | Agents may help |
 | `apps/replay/src/ui/`                | **The Pen replay page and its design tokens**       | **Humans only** |
@@ -45,6 +47,9 @@ show and explain our own work. In those paths:
 - If you show an example, keep it short and unrelated to our actual code, so we still do the work.
 - If one of us explicitly asks you to write code there anyway, remind us once that the area is
   human-owned, then respect the answer.
+
+The same goes for the **pig companion's character, art, animation, speech bubble and panel
+UI**, wherever they live (replay page now, an editor extension later).
 
 Everywhere else, work normally.
 
