@@ -11,6 +11,11 @@ export default defineConfig({
   resolve: {
     alias: { "@pigpen/core": here("../../packages/core/src/index.ts") },
   },
+  build: {
+    rollupOptions: {
+      input: { replay: here("./index.html"), pig: here("./pig.html") },
+    },
+  },
   server: {
     fs: { allow: [here("../..")] },
   },

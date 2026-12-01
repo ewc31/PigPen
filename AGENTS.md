@@ -34,6 +34,7 @@ pnpm pigpen preflight "fix it"     # the CLI, after pnpm build
 | `packages/mcp-server/`               | `pen_*` MCP tools                                   | Agents may help |
 | `apps/replay/src/data/`              | Loads a recorded pen into a session                 | Agents may help |
 | `apps/replay/src/ui/`                | **The Pen replay page and its design tokens**       | **Humans only** |
+| `apps/replay/src/pig-demo/`          | **"Meet the pig" demo** (agent draft, now ours)     | **Humans only** |
 | `integrations/`                      | Claude Code and Cursor setup                        | Agents may help |
 
 ## Human-owned areas: coach, don't write

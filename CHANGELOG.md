@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- "Meet the pig" demo page (`pig.html`): a front-end-only, scripted agent session showing the
+  pig's states, the speak-up bubble and the five-section panel. Agent-built draft; the designer
+  is redesigning it
+
 - The pig's brain: `pigState()` works out the pig's state (asleep, muddy, hosed, holding) and
   panel numbers from the ledger and handoff cards; `receipts()` moved into core
 - `pigpen status [--json]` and `pigpen statusline claude-code` (the pig in Claude Code's status line)
