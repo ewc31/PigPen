@@ -7,6 +7,7 @@ import { handoffFilename, nextHandoffId, parseHandoff, renderHandoff } from "../
 import { parseLedger, serializeEvent } from "../ledger.js";
 import { defaultPenConfig, parsePenConfig, stringifyPenConfig } from "../pen-config.js";
 import { assertCardSafe } from "../safety.js";
+import { type PigOptions, type PigStatus, pigState } from "../pig.js";
 import type {
   Handoff,
   HandoffBody,
@@ -241,3 +242,18 @@ export class Pen {
 }
 
 export { checkPrompt } from "./preflight.js";
+
+/** The pig for one member, from this pen's ledger and handoff cards. */
+export async function readPigStatus(
+  pen: Pen,
+  opts: { member: string; now?: Date; options?: PigOptions },
+): Promise<PigStatus> {
+  const [events, handoffs] = await Promise.all([pen.readLedger(), pen.listHandoffs()]);
+  return pigState({
+    member: opts.member,
+    events,
+    handoffs,
+    now: opts.now ?? new Date(),
+    ...(opts.options ? { options: opts.options } : {}),
+  });
+}

@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- The pig's brain: `pigState()` works out the pig's state (asleep, muddy, hosed, holding) and
+  panel numbers from the ledger and handoff cards; `receipts()` moved into core
+- `pigpen status [--json]` and `pigpen statusline claude-code` (the pig in Claude Code's status line)
+
 - `.pigpen/` file format: `pen.yaml`, `brief.md`, handoff cards and per-member ledgers
 - Handoff safety: markup stripping, secret refusal, 4 KB cap, human-only approval
 - Preflight engine (scoring, thresholds, questions, cleaned prompt). Rules to come.

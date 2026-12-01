@@ -87,6 +87,21 @@ You already have a fully parsed `session` (members, handoff cards, every event i
 
 > Here are my design tokens. Are any missing for a timeline UI with cards, a score and controls?
 
+## 3. The pig companion
+
+**Designer leads.** The plan is in the "Pig companion UX" tab of the plan doc.
+
+- `pigState()` in `packages/core/src/pig.ts` already works out the pig's state and panel numbers.
+  Use it in the replay page: `pigState({ member, events: session.events.slice(0, step), handoffs, now })`
+  gives you the pig at any step of the playback.
+- `pnpm pigpen status --json` shows the same data for your own pen.
+- The pig's text form in Claude Code's status line is yours to design in
+  `packages/cli/src/status-format.ts`. It's a bare placeholder for now.
+
+> I'm designing the PigPen pig's text form for Claude Code's status line. It's one line of text
+> with ANSI colours. Explain what I can and can't do there (emoji width, colours, what happens
+> with no colour), and critique my options. Don't write the code.
+
 ## Make it clear who built what
 
 - **Commit your own work under your own name.** Small commits with clear messages.

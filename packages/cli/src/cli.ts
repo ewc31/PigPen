@@ -2,8 +2,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { HandoffStatusSchema, renderHandoff } from "@pigpen/core";
-import { checkPrompt, Pen } from "@pigpen/core/node";
+import { checkPrompt, Pen, readPigStatus } from "@pigpen/core/node";
 import { formatForAgent, formatPreflight } from "./format.js";
+import { formatStatusLine } from "./status-format.js";
 
 export interface Io {
   cwd: string;
@@ -22,7 +23,9 @@ Usage:
   pigpen show <handoff-id>
   pigpen approve <handoff-id>        humans only: lets the other agent read the card
   pigpen reject <handoff-id>
+  pigpen status [--json]             the pig's state and your totals
   pigpen hook claude-code            Claude Code UserPromptSubmit hook (reads JSON on stdin)
+  pigpen statusline claude-code      Claude Code status line (reads JSON on stdin)
 `;
 
 /** Run the CLI. Returns the process exit code. */
@@ -43,8 +46,12 @@ export async function runCli(argv: string[], io: Io): Promise<number> {
       case "approve":
       case "reject":
         return await decide(command, rest, io);
+      case "status":
+        return await status(rest, io);
       case "hook":
         return await hook(rest, io);
+      case "statusline":
+        return await statusline(rest, io);
       case undefined:
       case "help":
       case "--help":
@@ -189,6 +196,40 @@ async function hook(args: string[], io: Io): Promise<number> {
     reply.hookSpecificOutput = { hookEventName: "UserPromptSubmit", additionalContext: forAgent };
   }
   io.out(JSON.stringify(reply));
+  return 0;
+}
+
+async function status(args: string[], io: Io): Promise<number> {
+  const { values } = parseArgs({ args, options: { json: { type: "boolean", default: false } } });
+  const pen = await Pen.open(io.cwd);
+  const pig = await readPigStatus(pen, { member: await pen.me() });
+  io.out(values.json ? JSON.stringify(pig, null, 2) : formatStatusLine(pig));
+  return 0;
+}
+
+/**
+ * Claude Code status line. Claude Code runs this on every update and shows the first line we
+ * print. It must be fast and must never fail loudly: any problem prints nothing and exits 0.
+ */
+async function statusline(args: string[], io: Io): Promise<number> {
+  const [target] = args;
+  if (target !== "claude-code") throw new Error("Supported status lines: claude-code");
+  let cwd = io.cwd;
+  try {
+    const input = JSON.parse(await io.readStdin()) as {
+      cwd?: string;
+      workspace?: { current_dir?: string };
+    };
+    cwd = input.workspace?.current_dir ?? input.cwd ?? cwd;
+  } catch {
+    // No or bad JSON: fall back to the current folder.
+  }
+  try {
+    const pen = await Pen.open(cwd);
+    io.out(formatStatusLine(await readPigStatus(pen, { member: await pen.me() })));
+  } catch {
+    // No pen, or no member set: show nothing rather than an error in someone's status bar.
+  }
   return 0;
 }
 
