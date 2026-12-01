@@ -7,7 +7,9 @@ It works across tools: one of you in Claude Code, the other in Cursor, one share
 [![CI](https://github.com/ewc31/PigPen/actions/workflows/ci.yml/badge.svg)](https://github.com/ewc31/PigPen/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 
-**▶ [Watch the Pen replay](https://ewc31.github.io/PigPen/)**: a recorded session, in your browser, nothing to install.
+**▶ [Meet the pig](https://ewc31.github.io/PigPen/pig.html)**: try PigPen on a few sloppy prompts in a simulated agent session. Nothing to install.
+
+**▶ [Watch the Pen replay](https://ewc31.github.io/PigPen/)**: a recorded session, in your browser.
 
 <!-- TODO: demo GIF, under 90 seconds -->
 
@@ -86,7 +88,7 @@ Then connect your agent: [Claude Code](./integrations/claude-code/README.md) ·
 
 **How this was built.** We used Claude Code and Cursor throughout, and PigPen on itself (see
 [`.pigpen/`](./.pigpen)). An agent scaffolded the plumbing: monorepo, CI, file format, MCP server and
-CLI. We wrote the preflight rules and the replay page ourselves. [`AGENTS.md`](./AGENTS.md) keeps
+CLI. We wrote the preflight rules and the replay page ourselves. The first draft of the "Meet the pig" demo (`apps/replay/src/pig-demo/`) was agent-built from our UX plan so we could show the concept early; the pig and its UI are being redesigned by hand. [`AGENTS.md`](./AGENTS.md) keeps
 agents in a coaching role in those folders.
 
 ## Honest limits
